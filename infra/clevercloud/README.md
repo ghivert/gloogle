@@ -8,7 +8,7 @@ deployed by that workflow from a Docker build.
 
 | Resource | What | Receives from CI |
 | --- | --- | --- |
-| `clevercloud_postgresql.db` | PostgreSQL **18** (the schema needs `uuidv7()`), plan `xs_sml`, daily backups | — |
+| `clevercloud_postgresql.db` | PostgreSQL **18** (the schema needs `uuidv7()`), plan `xxs_hug`, daily backups | — |
 | `clevercloud_docker.jupiter` | the backend, **one instance, no auto-scaling** | a one-line `Dockerfile`: `FROM ghcr.io/ghivert/gloogle@sha256:…` (the platform only pulls) |
 | `clevercloud_cellar.storage` + `clevercloud_cellar_bucket.archives` | S3 object storage (Cellar), bucket `gloogle-hex-mirror`: the Hex archive cache. Its keys go straight into jupiter's environment | — |
 | `clevercloud_networkgroup.private` | WireGuard network, jupiter ↔ Postgres | — |

@@ -13,8 +13,8 @@ github_token      = ""
 # registry_password = "" # token with read:packages
 
 # Defaults, override if needed:
-# postgresql_plan = "xs_sml"
-# jupiter_flavor  = "XS"
+# postgresql_plan = "xxs_hug"
+# jupiter_flavor  = "nano"
 # bucket_name     = "gloogle-hex-mirror"
 # database_route  = "networkgroup" # "public" fails: self-signed add-on cert, see variables.tf
 # jupiter_domains = ["gloogle-jupiter.cleverapps.io", "api.gloogle.run"]

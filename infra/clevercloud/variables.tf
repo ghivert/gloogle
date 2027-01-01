@@ -26,11 +26,14 @@ variable "region" {
 variable "postgresql_plan" {
   description = <<-EOT
     PostgreSQL add-on plan (`clever addon providers show postgresql-addon`).
-    The database is ~1.5 GB with its indexes: xs_sml = 1 vCPU, 1 GB RAM, 5 GB,
-    75 connections. Not `dev`: no extensions, 5 connections, 256 MB.
+    The database is ~1.4 GB with its indexes: xxs_hug = 1 vCPU, 512 MB RAM,
+    5 GB, 45 connections (since 2026-12-29, to cut the bill; xs_sml is the
+    same disk with 1 GB RAM, if searches get slow). Changing the plan
+    migrates the add-on in place: ~3 min, jupiter is restarted on the new
+    instance. Not `dev`: no extensions, 5 connections, 256 MB.
   EOT
   type        = string
-  default     = "xs_sml"
+  default     = "xxs_hug"
 }
 
 variable "postgresql_version" {
@@ -84,12 +87,14 @@ variable "bucket_name" {
 
 variable "jupiter_flavor" {
   description = <<-EOT
-    jupiter's Docker instance flavor (nano, XS, S, M…). At least XS (1.1 GB):
-    ingestion falls back to `gleam docs build` when HexDocs has no package
-    interface.
+    jupiter's Docker instance flavor (nano, XS, S, M…). nano (582 MB) since
+    2026-12-29, to cut the bill: the BEAM sits at 80–130 MB and the platform
+    takes ~350 MB, which leaves 110–165 MB and no swap. Tight for the
+    `gleam docs build` fallback of ingestion (when HexDocs has no package
+    interface): go back to XS (1.1 GB) if the instance gets OOM-killed.
   EOT
   type        = string
-  default     = "XS"
+  default     = "nano"
 }
 
 variable "jupiter_domains" {

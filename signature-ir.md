@@ -1,6 +1,7 @@
 # Signature IR — design
 
-Status: **design, pre-implementation.**
+Status: **implemented for Gleam, live in production since 2026-11-26.** Other languages are still design only; what
+remains is tracked in `signature-ir-todos.md`.
 
 ## Why
 
@@ -66,8 +67,8 @@ format duplication and making the IR the universal model. The rules:
   stored IR is already fully matching-ready (only `index` precompute + fingerprint), zero shape derivation.
 
 Consequences: `signature_json` is retired (display renders the IR); the IR type moves to `galaxy` so venus renders it
-(dropping its `pi` dependency); `signature_` stays as ground truth + FTS + regeneration source. Open piece: the venus
-rendering refactor.
+(dropping its `pi` dependency); `signature_` stays as ground truth + FTS + regeneration source. All of it had
+landed by 2026-10-27.
 
 ## Node set (Gleam types)
 
